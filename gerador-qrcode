@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de QR Code Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-between font-sans">
+
+    <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                QR Generator<span class="text-blue-600">Pro</span>
+            </h1>
+            <span class="text-xs bg-blue-50 text-blue-600 font-semibold px-2.5 py-1 rounded-full">100% Gratuito</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto p-6 my-auto">
+        <div class="grid md:grid-cols-2 gap-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            
+            <div class="flex flex-col justify-between space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Criar QR Code</h2>
+                    <p class="text-slate-500 text-sm">Escolha o tipo de QR Code que deseja gerar abaixo.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-4" id="tabs">
+                    <button onclick="switchTab('link')" id="tab-link" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white transition-all">🔗 Link / Texto</button>
+                    <button onclick="switchTab('whatsapp')" id="tab-whatsapp" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">💬 WhatsApp</button>
+                    <button onclick="switchTab('instagram')" id="tab-instagram" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">📸 Instagram</button>
+                    <button onclick="switchTab('wifi')" id="tab-wifi" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">📶 Wi-Fi</button>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <div id="form-link" class="qr-form space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">URL ou Texto</label>
+                            <input type="text" id="input-link" placeholder="https://exemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div id="form-whatsapp" class="qr-form hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Número do WhatsApp (com DDD)</label>
+                            <input type="tel" id="input-wa-phone" placeholder="Ex: 11999999999" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mensagem Pronta (Opcional)</label>
+                            <textarea id="input-wa-message" placeholder="Olá! Gostaria de mais informações." rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="form-instagram" class="qr-form hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Nome de Usuário (@)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-slate-400 font-medium">@</span>
+                                <input type="text" id="input-ig-user" placeholder="seu.perfil" class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="form-wifi" class="qr-form hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Nome da Rede (SSID)</label>
+                            <input type="text" id="input-wifi-ssid" placeholder="MinhaRedeWifi" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Senha da Rede</label>
+                            <input type="password" id="input-wifi-pass" placeholder="********" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Cor do QR Code</label>
+                            <input type="color" id="qr-color" value="#000000" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Cor de Fundo</label>
+                            <input type="color" id="bg-color" value="#ffffff" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-md shadow-blue-100 flex justify-center items-center gap-2">
+                    Gerar QR Code
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center justify-center border-t md:border-t-0 md:border-l border-slate-100 pt-8 md:pt-0 md:pl-8">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-150 inline-block">
+                    <div id="qrcode" class="bg-white p-4 rounded-xl shadow-inner flex items-center justify-center min-h-[200px] min-w-[200px]">
+                        <p id="placeholder-text" class="text-slate-400 text-sm text-center">O seu QR Code<br>aparecerá aqui</p>
+                    </div>
+                </div>
+
+                <button id="download-btn" class="hidden mt-6 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-6 rounded-xl transition-all flex items-center gap-2 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Baixar Imagem PNG
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-6 border-t border-slate-100 bg-white">
+        <div class="max-w-5xl mx-auto px-6 text-center text-sm text-slate-400">
+            &copy; 2026 QR Generator Pro. Processamento local — Nenhum dado é salvo no servidor.
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 'link';
+
+        // Alternar abas do formulário
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Ocultar todos os formulários e desativar todos os botões de abas
+            document.querySelectorAll('.qr-form').forEach(form => form.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+            });
+
+            // Exibir formulário ativo e estilizar botão ativo
+            document.getElementById(`form-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('bg-blue-600', 'text-white');
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+        }
+
+        // Seleção de elementos da interface
+        const qrColorInput = document.getElementById('qr-color');
+        const bgColorInput = document.getElementById('bg-color');
+        const generateBtn = document.getElementById('generate-btn');
+        const qrcodeContainer = document.getElementById('qrcode');
+        const placeholderText = document.getElementById('placeholder-text');
+        const downloadBtn = document.getElementById('download-btn');
+
+        // Gerar o payload correto para o QR Code baseado na aba selecionada
+        function getPayload() {
+            if (currentTab === 'link') {
+                const linkVal = document.getElementById('input-link').value.trim();
+                return linkVal || null;
+            } 
+            
+            if (currentTab === 'whatsapp') {
+                let phone = document.getElementById('input-wa-phone').value.replace(/\D/g, ''); // Apenas números
+                const msg = encodeURIComponent(document.getElementById('input-wa-message').value.trim());
+                if (!phone) return null;
+                return `https://wa.me/${phone}${msg ? '?text=' + msg : ''}`;
+            } 
+            
+            if (currentTab === 'instagram') {
+                const user = document.getElementById('input-ig-user').value.trim().replace('@', '');
+                if (!user) return null;
+                return `https://instagram.com/${user}`;
+            } 
+            
+            if (currentTab === 'wifi') {
+                const ssid = document.getElementById('input-wifi-ssid').value.trim();
+                const pass = document.getElementById('input-wifi-pass').value.trim();
+                if (!ssid) return null;
+                // Formato padrão para conexões Wi-Fi automáticas: WIFI:S:NOME;T:WPA;P:SENHA;;
+                return `WIFI:S:${ssid};T:WPA;P:${pass};;`;
+            }
+            
+            return null;
+        }
+
+        // Processo de geração
+        generateBtn.addEventListener('click', () => {
+            const payload = getPayload();
+
+            if (!payload) {
+                alert('Por favor, preencha as informações obrigatórias da aba selecionada!');
+                return;
+            }
+
+            // Limpar container
+            qrcodeContainer.innerHTML = '';
+            placeholderText.style.display = 'none';
+
+            // Gerar QR Code
+            new QRCode(qrcodeContainer, {
+                text: payload,
+                width: 200,
+                height: 200,
+                colorDark: qrColorInput.value,
+                colorLight: bgColorInput.value,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Liberar botão de download
+            setTimeout(() => {
+                const img = qrcodeContainer.querySelector('img');
+                if (img) {
+                    downloadBtn.classList.remove('hidden');
+                }
+            }, 100);
+        });
+
+        // Evento de Download
+        downloadBtn.addEventListener('click', () => {
+            const img = qrcodeContainer.querySelector('img');
+            if (img) {
+                const link = document.createElement('a');
+                link.href = img.src;
+                link.download = `qrcode_${currentTab}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        });
+    </script>
+</body>
+</html>
